@@ -32,7 +32,8 @@
   .touchBtn{width:62px;height:62px;border-radius:18px;border:2px solid #ffffff9c;background:#142b4bc2;color:#fff;font-size:25px;font-weight:1000;box-shadow:0 5px 0 #09172c99;user-select:none;-webkit-user-select:none;touch-action:none}
   .touchBtn.action{width:70px;height:70px;background:#d84949d9;font-size:17px}
   .touchBtn:active,.touchBtn.down{transform:translateY(3px);box-shadow:0 2px 0 #09172c99;background:#315d8e}
-  #pauseCover{position:absolute;inset:0;display:none;place-items:center;background:#0c1b36a8;z-index:9;color:#fff;font-size:34px;font-weight:1000;text-shadow:0 3px 0 #13223d}
+  #pauseCover{position:absolute;inset:0;display:none;place-items:center;background:#0c1b36c9;z-index:12;color:#fff;font-size:34px;font-weight:1000;text-shadow:0 3px 0 #13223d;pointer-events:auto}#pauseCard{display:flex;flex-direction:column;align-items:center;gap:12px;background:#152b4bee;border:2px solid #ffffff70;border-radius:20px;padding:24px;min-width:220px}#pauseActions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#upgradePanel{display:none;position:absolute;inset:6% 6%;z-index:20;background:#fff8e8;border:4px solid #713e24;border-radius:20px;padding:18px;overflow:auto;text-align:center;box-shadow:0 10px 35px #06172caa;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain}#upgradePanel h2{margin:4px 0 8px;color:#d9473f}#upgradePanel .upgradeRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;margin:8px 0;background:#f2e3c5;border-radius:12px;color:#24334c;font-weight:800;min-height:66px;text-align:left}#upgradePanel button{border:0;border-radius:10px;background:#3479c6;color:#fff;padding:12px 15px;min-height:44px;font-weight:950;cursor:pointer;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2}#upgradePanel button:disabled{opacity:.65;background:#64748b}#upgradePanel .upgradeRow button{min-width:136px;font-size:13px}#upgradePanel .upgradeRow button:active{transform:translateY(2px)}#upgradeClose{margin-top:8px;background:#e94d4d!important}
+  #accountBox{margin:12px auto 4px;max-width:370px;padding:11px 12px;background:#f3e5c8;border:2px solid #d0b783;border-radius:14px;box-shadow:inset 0 2px 0 #fff9e9}#accountStatus{font-size:12px;line-height:1.4;margin:3px auto 9px;color:#52627a}.accountGood{color:#167443!important;font-weight:900}.accountOther{color:#8b4a22!important;font-weight:850}.accountChatRow{display:flex;gap:7px;align-items:center}.accountChatRow input{width:100%;min-width:0;height:42px;border:2px solid #9b835d;border-radius:10px;background:#fffdf7;color:#24334c;padding:0 11px;font:700 14px system-ui;outline:none;touch-action:manipulation}.accountChatRow input:focus{border-color:#3479c6;box-shadow:0 0 0 3px #3479c633}.accountChatRow button{height:42px;flex:0 0 auto;border:0;border-radius:10px;background:#3479c6;color:#fff;padding:0 14px;font-weight:950;cursor:pointer;touch-action:manipulation}.accountNote{font-size:10px;line-height:1.35;color:#6c604c;margin:7px 0 0}
   #rotateHint{display:none;position:fixed;inset:0;z-index:30;background:#102744;color:#fff;place-items:center;text-align:center;padding:28px;font-weight:900}
   #rotateHint .rotateCard{max-width:300px}
   #rotateHint .rotateIcon{font-size:58px;display:block;margin-bottom:12px;animation:tilt 1.5s ease-in-out infinite alternate}
@@ -57,9 +58,9 @@
     <div class="hudGroup"><div class="hudPill">🍄 WORLD 1-1</div><div class="hudPill">🪙 <span id="coinCount">0</span></div><div class="hudPill">⭐ <span id="scoreCount">0</span></div></div>
     <div class="hudGroup" id="hudRight"><div class="hudPill">❤️ <span id="lifeCount">5</span></div><div class="hudPill smallHud">TIME <span id="timeCount">400</span></div></div>
   </div>
-  <div id="topButtons"><button class="iconBtn" id="soundBtn" aria-label="Toggle sound">🔊</button><button class="iconBtn" id="pauseBtn">Ⅱ</button></div>
+  <div id="topButtons"><button class="iconBtn" id="soundBtn" aria-label="Toggle sound">🔊</button><button class="iconBtn" id="upgradeBtn">⬆ UP</button><button class="iconBtn" id="pauseBtn">Ⅱ</button></div>
   <div id="toast"></div>
-  <div id="pauseCover">PAUSED</div>
+  <div id="pauseCover"><div id="pauseCard">PAUSED<div id="pauseActions"><button class="mainBtn" id="resumeBtn">▶ RESUME</button><button class="mainBtn secondary" id="pauseMenuBtn">MAIN MENU</button></div></div></div><div id="upgradePanel"><h2>⭐ POWER-UP SHOP</h2><p id="upgradeCoins">Every upgrade is FREE!</p><div class="upgradeRow"><span>🏃 Speed boost<br><small>Move faster · up to level 3</small></span><button type="button" data-upgrade="speed">FREE · CLAIM</button></div><div class="upgradeRow"><span>🦘 Super jump<br><small>Reach higher blocks · up to level 3</small></span><button type="button" data-upgrade="jump">FREE · CLAIM</button></div><div class="upgradeRow"><span>🥷 Rapid shuriken<br><small>Attack more often · up to level 3</small></span><button type="button" data-upgrade="attack">FREE · CLAIM</button></div><div class="upgradeRow"><span>❤️ Extra life<br><small>Add one life</small></span><button type="button" data-upgrade="life">FREE · CLAIM</button></div><button id="upgradeClose">CLOSE SHOP</button></div>
   <div id="touchControls">
     <div class="touchSide"><button class="touchBtn" data-key="left">◀</button><button class="touchBtn" data-key="right">▶</button></div>
     <div class="touchSide"><button class="touchBtn action" data-key="attack">✦</button><button class="touchBtn action" data-key="jump">JUMP</button></div>
@@ -69,7 +70,15 @@
       <div class="heroBadge">🥷</div>
       <div class="logo">MARIO</div>
       <p class="subtitle">A tiny 2D platform adventure</p>
-      <button class="mainBtn" id="startBtn">▶ START GAME</button>
+      <button class="mainBtn" id="startBtn">▶ PLAY AS GUEST</button>
+      <div id="accountBox" aria-live="polite">
+        <p id="accountStatus">Owner account? Enter the COMPLETE email address below. You can also play as a guest.</p>
+        <div class="accountChatRow">
+          <input id="accountEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Enter complete account email" aria-label="Complete account email">
+          <button id="accountCheck" type="button">CHECK</button>
+        </div>
+        <p class="accountNote">Use the full address, not just a name. No password is requested.</p>
+      </div>
       <p class="help"><b>Move:</b> A / D or ← / → &nbsp; <b>Jump:</b> Space / W / ↑<br><b>Double jump:</b> tap jump again in air<br><b>Shuriken:</b> X or J &nbsp; <b>Pause:</b> P or Esc<br>Stomp enemies, collect coins, find power-ups and reach the flag!</p>
       <p class="help" style="font-size:11px">2D game assets by vinish.dev (vinish.dev/free-2d-game-assets), CC BY 4.0</p>
     </div>
@@ -87,6 +96,38 @@
 const W=960,H=540,canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
 const ui={overlay:$('overlay'),menu:$('menuPanel'),end:$('endPanel'),pause:$('pauseCover'),coins:$('coinCount'),score:$('scoreCount'),lives:$('lifeCount'),time:$('timeCount'),toast:$('toast')};
+// Account box: checks the complete email string entered by the player.
+// This is a convenience label only; a typed email is NOT secure proof of identity.
+const OWNER_EMAILS=new Set(['lamadrid.hail@ess.edu.ph','lamadridhail@gmail.com']);
+let activeAccountEmail='';
+function updateAccountUI(message){
+  const status=$('accountStatus'),start=$('startBtn');
+  if(!activeAccountEmail){
+    status.textContent=message||'Owner account? Enter the COMPLETE email address below. You can also play as a guest.';
+    status.className='';start.textContent='▶ PLAY AS GUEST';return;
+  }
+  const recognized=OWNER_EMAILS.has(activeAccountEmail);
+  if(recognized){
+    status.textContent='✓ Complete account matched: '+activeAccountEmail;
+    status.className='accountGood';start.textContent='▶ PLAY AS OWNER';
+  }else{
+    status.textContent='That complete email is not on the owner list. You can still play as a guest.';
+    status.className='accountOther';start.textContent='▶ PLAY AS GUEST';
+  }
+}
+function checkCompleteAccount(){
+  const field=$('accountEmail');
+  const email=String(field.value||'').trim().toLowerCase();
+  if(!email){activeAccountEmail='';updateAccountUI('Please enter the COMPLETE email address.');field.focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    activeAccountEmail='';updateAccountUI('That does not look like a complete email address. Include the part after @.');field.focus();return;
+  }
+  activeAccountEmail=email;updateAccountUI();
+  showToast(OWNER_EMAILS.has(email)?'Owner email matched!':'Guest email entered');
+}
+$('accountCheck').addEventListener('click',checkCompleteAccount);
+$('accountEmail').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkCompleteAccount();}});
+
 const SPRITE_URL='https://vinish-sprites.pages.dev/p/chibi-heroes/ninja.png';
 const ATLAS_URL='https://vinish-sprites.pages.dev/p/chibi-heroes/ninja.json';
 const ninjaImage=new Image();
@@ -150,7 +191,7 @@ ninjaImage.src=SPRITE_URL;
 const input={left:false,right:false,jump:false,attack:false};
 const just={jump:false,attack:false};
 const keyMap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',ArrowUp:'jump',KeyW:'jump',KeyX:'attack',KeyJ:'attack'};
-let soundOn=true,audioCtx=null,gameState='menu',last=0,elapsed=0,remaining=400,score=0,coins=0,lives=3,camX=0,levelTime=0,toastTimer=0;
+let soundOn=true,audioCtx=null,upgrades={speed:0,jump:0,attack:0},gameState='menu',last=0,elapsed=0,remaining=400,score=0,coins=0,lives=3,camX=0,levelTime=0,toastTimer=0;
 let checkpointX=80,invincibleTimer=0,starTimer=0,attackCooldown=0,shake=0,jumpBuffer=0,coyoteTimer=0;
 const worldWidth=6500,groundY=448;
 const player={x:80,y:370,w:30,h:58,vx:0,vy:0,onGround:false,facing:1,anim:'idle',animT:0,big:false,fire:false,dead:false};
@@ -161,10 +202,10 @@ function makeLevel(){
   // Main terrain with a few wide, readable gaps.
   [[0,1070],[1180,2330],[2470,3650],[3790,5050],[5180,6500]].forEach(([x,r])=>platforms.push(rect(x,groundY,r-x,130,'ground')));
   // Raised ledges and classic block groups.
-  [[300,365,150],[590,315,110],[790,370,100],[1320,345,145],[1570,285,130],[1910,350,130],[2180,300,150],[2670,350,120],[2920,285,150],[3260,350,130],[3900,330,130],[4180,275,145],[4490,345,130],[4840,300,135],[5360,340,150],[5670,285,150]].forEach(([x,y,w])=>platforms.push(rect(x,y,w,22,'ledge')));
+  [[300,365,120],[700,315,110],[790,370,100],[1320,345,145],[1570,285,130],[1910,350,130],[2180,300,150],[2670,350,120],[2920,285,150],[3260,350,130],[3900,330,130],[4180,275,145],[4490,345,130],[4840,300,135],[5360,340,150],[5670,285,150]].forEach(([x,y,w])=>platforms.push(rect(x,y,w,22,'ledge')));
   // Bricks and question blocks are solid from every side and react when bumped.
-  const blocks=[[445,300,'question'],[493,300,'brick'],[541,300,'question'],[838,290,'question'],[1395,275,'brick'],[1443,275,'question'],[1491,275,'brick'],[2015,280,'question'],[2063,280,'brick'],[2740,285,'question'],[2788,285,'question'],[3330,290,'brick'],[3378,290,'question'],[4245,235,'question'],[4293,235,'brick'],[4550,300,'question'],[5410,295,'brick'],[5458,295,'question']];
-  blocks.forEach(([x,y,t],i)=>platforms.push(rect(x,y,44,44,t,{used:false,id:i})));
+  const blocks=[[164,300,'question'],[508,330,'brick'],[556,330,'question'],[838,290,'question'],[1395,275,'brick'],[1443,275,'question'],[1491,275,'brick'],[2015,280,'question'],[2063,280,'brick'],[2740,285,'question'],[2788,285,'question'],[3330,290,'brick'],[3378,290,'question'],[4245,235,'question'],[4293,235,'brick'],[4550,300,'question'],[5410,295,'brick'],[5458,295,'question']];
+  blocks.forEach(([x,y,t],i)=>platforms.push(rect(x,y,44,44,t,{used:false,id:i,lucky:i===0})));
   // Pipes: their top is a platform. The plant is a separate timed hazard.
   [[920,374,76],[1770,354,94],[3140,374,76],[4680,354,94],[5800,374,76]].forEach(([x,y,h],i)=>{platforms.push(rect(x,y,66,h,'pipe'));plants.push({x:x+33,top:y,phase:i*.9,active:true});});
   // Coins in trails, over ledges and blocks.
@@ -184,6 +225,7 @@ function makeLevel(){
   checkpoints=[{x:80,done:true},{x:3330,done:false},{x:5350,done:false}];
 }
 function resetGame(){
+  upgrades={speed:0,jump:0,attack:0};$('upgradePanel').style.display='none';
   makeLevel();player.x=80;player.y=groundY-player.h;player.vx=0;player.vy=0;player.big=false;player.fire=false;player.dead=false;player.anim='idle';player.animT=0;player.onGround=true;player.airJump=true;player.facing=1;
   score=0;coins=0;lives=5;remaining=400;elapsed=0;levelTime=0;camX=0;checkpointX=80;invincibleTimer=0;starTimer=0;attackCooldown=0;shake=0;jumpBuffer=0;coyoteTimer=.12;input.left=input.right=input.jump=input.attack=false;just.jump=just.attack=false;updateHud();
 }
@@ -193,7 +235,7 @@ function showToast(s){ui.toast.textContent=s;ui.toast.style.opacity='1';toastTim
 function addText(x,y,s,color='#fff'){floatingTexts.push({x,y,text:s,color,life:.9});}
 function burst(x,y,color,n=8){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*220,vy:-Math.random()*210-35,life:.55+Math.random()*.4,color,size:3+Math.random()*4});}
 function collectCoin(c){if(c.taken)return;c.taken=true;coins++;score+=200;audio('coin');addText(c.x,c.y-15,'+200','#fff36a');burst(c.x,c.y,'#ffe66b',5);if(coins%50===0){lives++;showToast('1-UP! Extra life');}updateHud();}
-function hitBlock(b){if(b.used)return;b.used=true;if(b.type==='question'){coins++;score+=200;audio('coin');addText(b.x+22,b.y-5,'+200','#fff36a');if(Math.random()<.27)powerups.push({kind:player.fire?'star':'mushroom',x:b.x+8,y:b.y-32,w:28,h:28,vx:player.x<b.x?70:-70,vy:-100,alive:true});updateHud();}else{audio('stomp');}b.bump=.18;}
+function hitBlock(b){if(b.used)return;b.used=true;if(b.type==='question'){coins++;score+=200;audio('coin');addText(b.x+22,b.y-5,'+200','#fff36a');const guaranteed=b.lucky||b.id===0; if(guaranteed||Math.random()<.65){const towardPlayer=(player.x+player.w/2 < b.x+22)?-1:1;powerups.push({kind:guaranteed?'mushroom':(player.fire?'star':'mushroom'),x:b.x+8,y:b.y-34,w:28,h:28,vx:guaranteed?0:towardPlayer*48,vy:-190,alive:true,fromLucky:guaranteed,sourceBlockId:guaranteed?b.id:null});}updateHud();if(guaranteed)showToast('LUCKY BLOCK! Mushroom power-up!');}else{audio('stomp');}b.bump=.18;}
 function hurtPlayer(){
   if(gameState!=='play'||invincibleTimer>0||starTimer>0)return;
   audio('hurt');shake=.28;invincibleTimer=2.15;player.anim='hurt';player.animT=0;
@@ -211,14 +253,43 @@ function respawnPlayer(){
 }
 function gameOver(win){gameState=win?'win':'over';ui.overlay.style.display='grid';ui.menu.style.display='none';ui.end.style.display='block';$('endEmoji').textContent=win?'🏆':'💫';$('endTitle').textContent=win?'LEVEL CLEAR!':'GAME OVER';$('endMessage').textContent=win?`You reached the castle with ${coins} coins and ${score.toLocaleString()} points.`:'The mushroom kingdom needs another try!';$('againBtn').textContent=win?'↻ PLAY AGAIN':'↻ TRY AGAIN';if(win)audio('win');}
 function startGame(){resetGame();gameState='play';ui.overlay.style.display='none';ui.pause.style.display='none';last=performance.now();}
-function setPause(v){if(gameState!=='play'&&gameState!=='pause')return;gameState=v?'pause':'play';ui.pause.style.display=v?'grid':'none';$('pauseBtn').textContent=v?'▶':'Ⅱ';}
-function keyDown(e){const k=keyMap[e.code];if(k){e.preventDefault();if(!input[k]&&(k==='jump'||k==='attack'))just[k]=true;input[k]=true;}if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();if(gameState==='play')setPause(true);else if(gameState==='pause')setPause(false);}if(e.code==='KeyR'&&(gameState==='play'||gameState==='pause'))startGame();}
-function keyUp(e){const k=keyMap[e.code];if(k){e.preventDefault();input[k]=false;}}
+function setPause(v){if(gameState!=='play'&&gameState!=='pause')return;if(v){input.left=input.right=input.jump=input.attack=false;just.jump=just.attack=false;document.querySelectorAll('.touchBtn').forEach(b=>b.classList.remove('down'));}gameState=v?'pause':'play';ui.pause.style.display=v?'grid':'none';$('pauseBtn').textContent=v?'▶':'Ⅱ';}
+function isTextEntryTarget(target){return !!(target&&(target.isContentEditable||target.closest?.('input, textarea, select, [contenteditable="true"]')));}
+function keyDown(e){
+  // Do not capture gameplay keys while the player is typing in the account box.
+  if(isTextEntryTarget(e.target))return;
+  const k=keyMap[e.code];
+  if(k&&gameState==='play'){e.preventDefault();if(!input[k]&&(k==='jump'||k==='attack'))just[k]=true;input[k]=true;}
+  if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();if(gameState==='play')setPause(true);else if(gameState==='pause')setPause(false);}
+  if(e.code==='KeyR'&&(gameState==='play'||gameState==='pause')){e.preventDefault();startGame();}
+}
+function keyUp(e){
+  const k=keyMap[e.code];
+  if(isTextEntryTarget(e.target)){if(k)input[k]=false;return;}
+  if(k){if(gameState==='play')e.preventDefault();input[k]=false;}
+}
 window.addEventListener('keydown',keyDown,{passive:false});window.addEventListener('keyup',keyUp,{passive:false});window.addEventListener('blur',()=>{input.left=input.right=input.jump=input.attack=false;document.querySelectorAll('.touchBtn').forEach(b=>b.classList.remove('down'));if(gameState==='play')setPause(true);});
 // Touch controls work on both phones and tablets without stealing page scroll (the page itself does not scroll).
 document.querySelectorAll('.touchBtn').forEach(btn=>{const k=btn.dataset.key;const down=e=>{e.preventDefault();if(btn.setPointerCapture)try{btn.setPointerCapture(e.pointerId)}catch(_){}if(!input[k]&&(k==='jump'||k==='attack'))just[k]=true;input[k]=true;btn.classList.add('down');};const up=e=>{if(e)e.preventDefault();input[k]=false;btn.classList.remove('down');};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,up));});
 window.addEventListener('pointerup',()=>{document.querySelectorAll('.touchBtn').forEach(btn=>{input[btn.dataset.key]=false;btn.classList.remove('down');});});
-$('startBtn').onclick=startGame;$('againBtn').onclick=startGame;$('menuBtn').onclick=()=>{gameState='menu';input.left=input.right=input.jump=input.attack=false;just.jump=just.attack=false;ui.overlay.style.display='grid';ui.menu.style.display='block';ui.end.style.display='none';$('pauseBtn').textContent='Ⅱ';ui.pause.style.display='none';};$('pauseBtn').onclick=()=>{if(gameState==='play')setPause(true);else if(gameState==='pause')setPause(false);};$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊':'🔇';};
+$('startBtn').onclick=startGame;$('againBtn').onclick=startGame;$('menuBtn').onclick=()=>{gameState='menu';input.left=input.right=input.jump=input.attack=false;just.jump=just.attack=false;ui.overlay.style.display='grid';ui.menu.style.display='block';ui.end.style.display='none';$('pauseBtn').textContent='Ⅱ';ui.pause.style.display='none';$('upgradePanel').style.display='none';};$('pauseBtn').onclick=()=>{if(gameState==='play')setPause(true);else if(gameState==='pause')setPause(false);};$('resumeBtn').onclick=()=>setPause(false);$('pauseMenuBtn').onclick=()=>{$('menuBtn').click();};
+let shopReturnState='play';function openShop(){if(gameState!=='play'&&gameState!=='pause')return;shopReturnState=gameState;input.left=input.right=input.jump=input.attack=false;just.jump=just.attack=false;document.querySelectorAll('.touchBtn').forEach(b=>b.classList.remove('down'));gameState='shop';ui.pause.style.display='none';$('upgradePanel').style.display='block';$('upgradePanel').scrollTop=0;$('pauseBtn').textContent='Ⅱ';refreshShop();}
+function closeShop(){if(gameState!=='shop')return;$('upgradePanel').style.display='none';gameState=shopReturnState==='pause'?'pause':'play';ui.pause.style.display=gameState==='pause'?'grid':'none';$('pauseBtn').textContent=gameState==='pause'?'▶':'Ⅱ';last=performance.now();}
+$('upgradeBtn').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openShop();});$('upgradeClose').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closeShop();});
+function refreshShop(){document.querySelectorAll('[data-upgrade]').forEach(b=>{const k=b.dataset.upgrade;const maxed=k!=='life'&&upgrades[k]>=3;b.disabled=maxed;b.textContent=k==='life'?'FREE · +1 LIFE':(maxed?'MAX LEVEL 3':'FREE · UPGRADE '+(upgrades[k]+1));});$('upgradeCoins').textContent='Every upgrade is FREE!  Coins: '+coins+'  |  Speed '+upgrades.speed+'/3  ·  Jump '+upgrades.jump+'/3  ·  Shuriken '+upgrades.attack+'/3  ·  Lives '+lives;}
+function claimUpgrade(k){
+  if(gameState!=='shop')return;
+  if(!['speed','jump','attack','life'].includes(k))return;
+  if(k!=='life'&&upgrades[k]>=3){showToast('That upgrade is already at maximum level.');return;}
+  if(k==='life'){lives++;}else{upgrades[k]++;}
+  audio('power');updateHud();refreshShop();
+  showToast(k==='life'?'❤️ Free extra life added!':'✓ '+({speed:'Speed',jump:'Super jump',attack:'Rapid shuriken'}[k])+' is now level '+upgrades[k]+'!');
+}
+document.querySelectorAll('[data-upgrade]').forEach(button=>{
+  button.type='button';
+  button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!button.disabled)claimUpgrade(button.dataset.upgrade);});
+});
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊':'🔇';};
 
 function getAnim(){if(player.anim==='hurt'&&player.animT<.26)return'hurt';if(player.anim==='attack'&&player.animT<.28)return'attack';if(!player.onGround)return'jump';if(Math.abs(player.vx)>25)return Math.abs(player.vx)>175?'run':'walk';return'idle';}
 function update(dt){if(gameState!=='play')return;elapsed+=dt;levelTime+=dt;remaining-=dt;invincibleTimer=Math.max(0,invincibleTimer-dt);starTimer=Math.max(0,starTimer-dt);attackCooldown=Math.max(0,attackCooldown-dt);shake=Math.max(0,shake-dt);if(remaining<=0){remaining=0;gameOver(false);return;}
@@ -226,16 +297,16 @@ function update(dt){if(gameState!=='play')return;elapsed+=dt;levelTime+=dt;remai
   // platform edges much less punishing, especially on keyboard/touch input.
   const dir=(input.right?1:0)-(input.left?1:0);
   if(dir){player.vx+=dir*1850*dt;player.facing=dir;}else player.vx*=Math.pow(.0008,dt);
-  const maxSpeed=235;player.vx=Math.max(-maxSpeed,Math.min(maxSpeed,player.vx));
+  const maxSpeed=235+upgrades.speed*55;player.vx=Math.max(-maxSpeed,Math.min(maxSpeed,player.vx));
   if(just.jump)jumpBuffer=.17;else jumpBuffer=Math.max(0,jumpBuffer-dt);
   if(player.onGround)coyoteTimer=.14;else coyoteTimer=Math.max(0,coyoteTimer-dt);
   player.airJump=player.onGround?true:player.airJump;
   if(jumpBuffer>0&&(player.onGround||coyoteTimer>0)){
-    player.vy=-675;player.onGround=false;player.airJump=true;coyoteTimer=0;jumpBuffer=0;audio('jump');
+    player.vy=-(700+upgrades.jump*115);player.onGround=false;player.airJump=true;coyoteTimer=0;jumpBuffer=0;audio('jump');
   }else if(jumpBuffer>0&&player.airJump){
     player.vy=-585;player.airJump=false;jumpBuffer=0;burst(player.x+player.w/2,player.y+player.h,'#d9f7ff',5);audio('jump');
   }
-  if(just.attack&&attackCooldown<=0){attackCooldown=.36;player.anim='attack';player.animT=0;if(player.fire){projectiles.push({x:player.x+(player.facing>0?player.w:-12),y:player.y+24,vx:player.facing*510,vy:0,life:1.25,kind:'fire'});}else{projectiles.push({x:player.x+(player.facing>0?player.w:-10),y:player.y+24,vx:player.facing*570,vy:0,life:.95,kind:'shuriken'});}audio('throw');}
+  if(just.attack&&attackCooldown<=0){attackCooldown=Math.max(.10,.38-upgrades.attack*.09);player.anim='attack';player.animT=0;if(player.fire){projectiles.push({x:player.x+(player.facing>0?player.w:-12),y:player.y+24,vx:player.facing*510,vy:0,life:1.25,kind:'fire'});}else{projectiles.push({x:player.x+(player.facing>0?player.w:-10),y:player.y+24,vx:player.facing*570,vy:0,life:.95,kind:'shuriken'});}audio('throw');}
   player.vy+=1600*dt;player.vy=Math.min(player.vy,950);
   // Resolve horizontal and vertical collisions separately to prevent the
   // character snagging on platform corners or passing through their sides.
@@ -250,12 +321,14 @@ function update(dt){if(gameState!=='play')return;elapsed+=dt;levelTime+=dt;remai
   }
   player.y+=player.vy*dt;player.onGround=false;
   for(const p of platforms){
-    const horizontalOverlap=player.x+player.w>p.x+2&&player.x<p.x+p.w-2;
+    const isHitBlock=p.type==='question'||p.type==='brick';
+    const sideGrace=isHitBlock?12:2;
+    const horizontalOverlap=player.x+player.w>p.x+sideGrace&&player.x<p.x+p.w-sideGrace;
     if(!horizontalOverlap)continue;
     const oldBottom=oldY+player.h,newBottom=player.y+player.h;
     if(player.vy>=0&&oldBottom<=p.y+10&&newBottom>=p.y){
       player.y=p.y-player.h;player.vy=0;player.onGround=true;player.airJump=true;
-    }else if(player.vy<0&&oldY>=p.y+p.h-10&&player.y<=p.y+p.h){
+    }else if(player.vy<0&&oldY>=p.y+p.h-(isHitBlock?18:10)&&player.y<=p.y+p.h+3){
       player.y=p.y+p.h;player.vy=80;if(p.type==='question'||p.type==='brick')hitBlock(p);
     }
   }
@@ -290,7 +363,8 @@ function update(dt){if(gameState!=='play')return;elapsed+=dt;levelTime+=dt;remai
     }
   }
   // Power-ups.
-  for(const p of powerups){if(!p.alive)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.kind==='mushroom'){p.vy+=700*dt;if(p.y+p.h>groundY){p.y=groundY-p.h;p.vy=0;}for(const s of platforms){if(overlap(p,s)&&p.vy>=0&&p.y+p.h-p.vy*dt<=s.y+5){p.y=s.y-p.h;p.vy=0;}}}
+  for(const p of powerups){if(!p.alive)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.kind==='mushroom'){p.vy+=700*dt;if(p.y+p.h>groundY){p.y=groundY-p.h;p.vy=0;}for(const s of platforms){if(p.fromLucky&&s.id===p.sourceBlockId)continue;
+      if(overlap(p,s)&&p.vy>=0&&p.y+p.h-p.vy*dt<=s.y+5){p.y=s.y-p.h;p.vy=0;}}}
     if(overlap(player,p)){p.alive=false;audio('power');score+=1000;if(p.kind==='mushroom'){player.big=true;showToast('BIG MARIO! One extra hit');}else if(p.kind==='fire'){player.fire=true;showToast('FIRE MARIO! Press X to shoot');}else{starTimer=8;showToast('STAR POWER! You are invincible');}addText(p.x,p.y-10,'POWER UP!','#fff36a');updateHud();}}
   // Projectiles.
   for(const q of projectiles){q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt;for(const e of enemies){if(e.alive&&overlap(q,e)){e.alive=false;q.life=0;score+=250;burst(e.x+e.w/2,e.y+e.h/2,'#fff18c',8);audio('stomp');updateHud();}}}
@@ -315,12 +389,12 @@ function drawBackground(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorSt
   ctx.fillStyle='#fff3a5';ctx.beginPath();ctx.arc(830-camX*.04,88,35,0,Math.PI*2);ctx.fill();
 }
 function drawGround(p){let x=p.x-camX;if(x+p.w<0||x>W)return;ctx.fillStyle='#8f542e';ctx.fillRect(x,p.y,p.w,p.h);ctx.fillStyle='#b8733d';ctx.fillRect(x,p.y+12,p.w,p.h-12);ctx.fillStyle='#48ba50';ctx.fillRect(x,p.y,p.w,12);ctx.fillStyle='#85e36d';ctx.fillRect(x,p.y,p.w,4);
-  for(let bx=Math.floor(p.x/44)*44;bx<p.x+p.w;bx+=44){let xx=bx-camX;ctx.fillStyle='#693c2c55';ctx.fillRect(xx,p.y+18,2,p.h-18);ctx.fillStyle='#d48b4d';ctx.fillRect(xx+9,p.y+37,6,4);ctx.fillRect(xx+28,p.y+78,5,4);}}
+  for(let bx=Math.floor(p.x/44)*44;bx<p.x+p.w;bx+=44){let xx=bx-camX;ctx.fillStyle='#693c2c55';ctx.fillRect(xx,p.y+18,2,p.h-18);ctx.fillStyle='#d48b4d';ctx.fillRect(xx+9,p.y+37,6,4);ctx.fillRect(xx+28,p.y+78,5,4);ctx.fillStyle='#f0b56c';ctx.fillRect(xx+5,p.y+24,11,3);ctx.fillRect(xx+25,p.y+61,9,3);ctx.fillStyle='#75452f';ctx.fillRect(xx+18,p.y+103,4,3); }for(let gx=Math.floor(p.x/22)*22;gx<p.x+p.w;gx+=22){let xx=gx-camX;ctx.fillStyle='#35a947';ctx.fillRect(xx,p.y+7,3,5);ctx.fillStyle='#a1ef78';ctx.fillRect(xx+5,p.y+2,2,5);}}
 function drawPlatform(p){let x=p.x-camX;if(x+p.w<0||x>W)return;
   if(p.type==='ground'){drawGround(p);return;}
   if(p.type==='pipe'){ctx.fillStyle='#087b3b';ctx.fillRect(x+6,p.y+12,p.w-12,p.h);ctx.fillStyle='#11ae4f';ctx.fillRect(x+10,p.y+14,13,p.h-14);ctx.fillStyle='#075d35';ctx.fillRect(x,p.y,p.w,18);ctx.fillStyle='#36d66b';ctx.fillRect(x+5,p.y+3,p.w-10,5);ctx.fillStyle='#064b2f';ctx.fillRect(x+p.w-10,p.y+18,4,p.h-18);return;}
   if(p.type==='ledge'){ctx.fillStyle='#9c6236';ctx.fillRect(x,p.y,p.w,p.h);ctx.fillStyle='#d99a56';ctx.fillRect(x,p.y,p.w,6);ctx.fillStyle='#79452e';for(let i=0;i<p.w;i+=28)ctx.fillRect(x+i,p.y+10,2,12);return;}
-  const isQ=p.type==='question';ctx.fillStyle=p.used?'#9c7951':(isQ?'#efa52d':'#b85d34');ctx.fillRect(x,p.y,p.w,p.h);ctx.fillStyle=isQ?'#ffd45c':'#e58a53';ctx.fillRect(x+3,p.y+3,p.w-6,5);ctx.strokeStyle=isQ?'#a65e1b':'#743d2b';ctx.lineWidth=3;ctx.strokeRect(x+1.5,p.y+1.5,p.w-3,p.h-3);ctx.fillStyle=isQ&&!p.used?'#fff2a6':'#673e2c';if(isQ&&!p.used){ctx.font='bold 30px system-ui';ctx.textAlign='center';ctx.fillText('?',x+22,p.y+33);ctx.textAlign='left';}else{ctx.fillRect(x+8,p.y+9,5,5);ctx.fillRect(x+30,p.y+9,5,5);ctx.fillRect(x+8,p.y+30,5,5);ctx.fillRect(x+30,p.y+30,5,5);}}
+  const isQ=p.type==='question';ctx.fillStyle=p.used?'#9c7951':(isQ?'#efa52d':'#b85d34');ctx.fillRect(x,p.y,p.w,p.h);ctx.fillStyle=isQ?'#ffd45c':'#e58a53';ctx.fillRect(x+3,p.y+3,p.w-6,5);ctx.strokeStyle=isQ?'#a65e1b':'#743d2b';ctx.lineWidth=3;ctx.strokeRect(x+1.5,p.y+1.5,p.w-3,p.h-3);ctx.fillStyle=isQ&&!p.used?'#fff2a6':'#673e2c';if(isQ&&!p.used){ctx.font='bold 30px system-ui';ctx.textAlign='center';ctx.fillText('?',x+22,p.y+33);ctx.textAlign='left';if(p.lucky){ctx.save();ctx.fillStyle='#fff7ad';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('LUCKY',x+22,p.y-5);ctx.font='900 9px system-ui';ctx.fillText('JUMP HERE',x+22,p.y-17);ctx.restore();}}else{ctx.fillRect(x+8,p.y+9,5,5);ctx.fillRect(x+30,p.y+9,5,5);ctx.fillRect(x+8,p.y+30,5,5);ctx.fillRect(x+30,p.y+30,5,5);}}
 function drawCoin(c){if(c.taken)return;const x=c.x-camX,y=c.y+Math.sin(c.t*3)*4;ctx.save();ctx.translate(x,y);ctx.scale(.62+Math.abs(Math.sin(c.t*4))*.38,1);ctx.fillStyle='#d18418';ctx.beginPath();ctx.ellipse(0,0,9,13,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe56b';ctx.beginPath();ctx.ellipse(-2,-1,5,9,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff6bb';ctx.fillRect(-3,-7,2,4);ctx.restore();}
 function drawGoomba(e){const x=e.x-camX,y=e.y;ctx.save();ctx.translate(x,y);ctx.fillStyle='#613c2b';ctx.beginPath();ctx.ellipse(17,25,16,9,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#a9693a';ctx.beginPath();ctx.moveTo(1,19);ctx.quadraticCurveTo(-3,1,17,0);ctx.quadraticCurveTo(36,1,33,19);ctx.quadraticCurveTo(25,29,8,25);ctx.fill();ctx.fillStyle='#f4d5a2';ctx.beginPath();ctx.ellipse(17,18,12,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(11,14,4,5,0,0,Math.PI*2);ctx.ellipse(23,14,4,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#201b20';ctx.beginPath();ctx.arc(12,15,2,0,Math.PI*2);ctx.arc(22,15,2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#35212a';ctx.beginPath();ctx.ellipse(17,23,5,2.5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#5c382b';ctx.fillRect(4,27,8,3);ctx.fillRect(22,27,8,3);ctx.restore();}
 function drawKoopa(e){const x=e.x-camX,y=e.y;ctx.save();ctx.translate(x,y);if(e.shelled){ctx.fillStyle='#73502c';ctx.beginPath();ctx.ellipse(17,18,16,10,0,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle='#31b85a';ctx.beginPath();ctx.ellipse(17,17,15,11,0,Math.PI,Math.PI*2);ctx.fill();ctx.strokeStyle='#126a39';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#e6d7a2';ctx.fillRect(5,17,24,5);ctx.restore();return;}
@@ -364,7 +438,8 @@ function render(){ctx.clearRect(0,0,W,H);drawBackground();ctx.save();if(shake>0)
   ctx.fillStyle='#17304d88';ctx.fillRect(375,12,210,7);ctx.fillStyle='#ffe36a';ctx.fillRect(375,12,210*(player.x/worldWidth),7);ctx.strokeStyle='#ffffffaa';ctx.strokeRect(375,12,210,7);
 }
 function frame(now){const dt=Math.min(.033,(now-last)/1000||0);last=now;if(gameState==='play')update(dt);render();requestAnimationFrame(frame);}
-resetGame();requestAnimationFrame(frame);
+resetGame();updateAccountUI();
+requestAnimationFrame(frame);
 })();
 </script>
 </body>
