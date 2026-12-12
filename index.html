@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Mario</title>
+<title>Maria</title>
 <style>
   :root{--ink:#17243c;--panel:#fff8e8;--gold:#ffd44d;--red:#eb5353;--blue:#3169b4}
   *{box-sizing:border-box}
+  button{ -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; touch-action:manipulation; }
+  input,textarea,select{ -webkit-tap-highlight-color:transparent; }
   html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#172b49;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);touch-action:none}
   body{display:grid;place-items:center}
   #gameShell{position:relative;width:min(100vw,calc(100vh * 16 / 9));height:min(100vh,calc(100vw * 9 / 16));aspect-ratio:16/9;background:#8fd8ff;overflow:hidden;box-shadow:0 18px 60px #07152b88;border:3px solid #233b59;border-radius:12px}
@@ -29,9 +31,10 @@
   #toast{position:absolute;top:82px;left:50%;transform:translateX(-50%);background:#172a49e8;color:#fff;padding:8px 15px;border:1px solid #ffffff66;border-radius:30px;font-weight:900;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6;white-space:nowrap}
   #touchControls{position:absolute;left:0;right:0;bottom:0;display:none;justify-content:space-between;align-items:end;padding:13px 16px;pointer-events:none;z-index:7}
   .touchSide{display:flex;gap:10px;align-items:end;pointer-events:auto}
-  .touchBtn{width:62px;height:62px;border-radius:18px;border:2px solid #ffffff9c;background:#142b4bc2;color:#fff;font-size:25px;font-weight:1000;box-shadow:0 5px 0 #09172c99;user-select:none;-webkit-user-select:none;touch-action:none}
-  .touchBtn.action{width:70px;height:70px;background:#d84949d9;font-size:17px}
-  .touchBtn:active,.touchBtn.down{transform:translateY(3px);box-shadow:0 2px 0 #09172c99;background:#315d8e}
+  .touchBtn{position:relative;width:68px;height:68px;flex:0 0 auto;border-radius:20px;border:2px solid #ffffffb8;background:#142b4be8;color:#fff;font-size:27px;font-weight:1000;box-shadow:0 5px 0 #09172c99;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;pointer-events:auto;cursor:pointer;outline:none;transition:transform .06s ease,background-color .06s ease,box-shadow .06s ease;will-change:transform}
+  .touchBtn.action{width:76px;height:76px;background:#d84949ed;font-size:17px}
+  .touchBtn:active,.touchBtn.down{transform:translateY(3px) scale(.97);box-shadow:0 2px 0 #09172c99;background:#3976b5}
+  .touchBtn:focus-visible{outline:3px solid #ffe37a;outline-offset:3px}
   #pauseCover{position:absolute;inset:0;display:none;place-items:center;background:#0c1b36c9;z-index:12;color:#fff;font-size:34px;font-weight:1000;text-shadow:0 3px 0 #13223d;pointer-events:auto}#pauseCard{display:flex;flex-direction:column;align-items:center;gap:12px;background:#152b4bee;border:2px solid #ffffff70;border-radius:20px;padding:24px;min-width:220px}#pauseActions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#upgradePanel{display:none;position:absolute;inset:6% 6%;z-index:20;background:#fff8e8;border:4px solid #713e24;border-radius:20px;padding:18px;overflow:auto;text-align:center;box-shadow:0 10px 35px #06172caa;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain}#upgradePanel h2{margin:4px 0 8px;color:#d9473f}#upgradePanel .upgradeRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;margin:8px 0;background:#f2e3c5;border-radius:12px;color:#24334c;font-weight:800;min-height:66px;text-align:left}#upgradePanel button{border:0;border-radius:10px;background:#3479c6;color:#fff;padding:12px 15px;min-height:44px;font-weight:950;cursor:pointer;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2}#upgradePanel button:disabled{opacity:.65;background:#64748b}#upgradePanel .upgradeRow button{min-width:136px;font-size:13px}#upgradePanel .upgradeRow button:active{transform:translateY(2px)}#upgradeClose{margin-top:8px;background:#e94d4d!important}
   #accountBox{margin:12px auto 4px;max-width:370px;padding:11px 12px;background:#f3e5c8;border:2px solid #d0b783;border-radius:14px;box-shadow:inset 0 2px 0 #fff9e9}#accountStatus{font-size:12px;line-height:1.4;margin:3px auto 9px;color:#52627a}.accountGood{color:#167443!important;font-weight:900}.accountOther{color:#8b4a22!important;font-weight:850}.accountChatRow{display:flex;gap:7px;align-items:center}.accountChatRow input{width:100%;min-width:0;height:42px;border:2px solid #9b835d;border-radius:10px;background:#fffdf7;color:#24334c;padding:0 11px;font:700 14px system-ui;outline:none;touch-action:manipulation}.accountChatRow input:focus{border-color:#3479c6;box-shadow:0 0 0 3px #3479c633}.accountChatRow button{height:42px;flex:0 0 auto;border:0;border-radius:10px;background:#3479c6;color:#fff;padding:0 14px;font-weight:950;cursor:pointer;touch-action:manipulation}.accountNote{font-size:10px;line-height:1.35;color:#6c604c;margin:7px 0 0}
   #rotateHint{display:none;position:fixed;inset:0;z-index:30;background:#102744;color:#fff;place-items:center;text-align:center;padding:28px;font-weight:900}
@@ -41,19 +44,19 @@
   @media (pointer:coarse){
     #gameShell{border-radius:0;border:0;width:min(100vw,calc(100dvh * 16 / 9));height:min(100dvh,calc(100vw * 9 / 16));}
     #touchControls{padding: max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));}
-    .touchBtn{width:clamp(58px,9vh,76px);height:clamp(58px,9vh,76px);border-radius:20px;font-size:27px;opacity:.94;}
-    .touchBtn.action{width:clamp(66px,10vh,84px);height:clamp(66px,10vh,84px);font-size:clamp(15px,2.5vh,19px);}
+    .touchBtn{width:clamp(66px,11vh,88px);height:clamp(66px,11vh,88px);border-radius:22px;font-size:29px;opacity:.98;}
+    .touchBtn.action{width:clamp(70px,11.5vh,92px);height:clamp(70px,11.5vh,92px);font-size:clamp(16px,2.8vh,20px);}
     .touchSide{gap:clamp(8px,1.5vw,16px)}
     #hud{padding: max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));}
   }
   @media (pointer:coarse) and (orientation:portrait){#rotateHint{display:grid}}
   @media (pointer:coarse),(max-width:800px){#touchControls{display:flex}#hud{padding:8px 9px;font-size:14px}.hudGroup{gap:6px}.hudPill{padding:5px 7px}.smallHud{display:none}#topButtons{top:48px;right:8px}.iconBtn{padding:6px 8px}.panel{padding:20px 17px}}
-  @media (max-height:430px){#touchControls{padding:6px 10px}.touchBtn{width:50px;height:50px}.touchBtn.action{width:56px;height:56px}.panel{padding:13px 18px}.help{margin-top:8px}}
+  @media (max-height:430px){#touchControls{padding:7px 12px}.touchBtn{width:clamp(60px,12vh,72px);height:clamp(60px,12vh,72px);font-size:26px}.touchBtn.action{width:clamp(66px,13vh,78px);height:clamp(66px,13vh,78px);font-size:16px}.touchSide{gap:8px}.panel{padding:13px 18px}.help{margin-top:8px}}
 </style>
 </head>
 <body>
 <div id="gameShell">
-  <canvas id="game" width="960" height="540" aria-label="Mario 2D platform game"></canvas>
+  <canvas id="game" width="960" height="540" aria-label="Maria 2D platform game"></canvas>
   <div id="hud">
     <div class="hudGroup"><div class="hudPill">🍄 WORLD 1-1</div><div class="hudPill">🪙 <span id="coinCount">0</span></div><div class="hudPill">⭐ <span id="scoreCount">0</span></div></div>
     <div class="hudGroup" id="hudRight"><div class="hudPill">❤️ <span id="lifeCount">5</span></div><div class="hudPill smallHud">TIME <span id="timeCount">400</span></div></div>
@@ -68,7 +71,7 @@
   <div id="overlay">
     <div class="panel" id="menuPanel">
       <div class="heroBadge">🥷</div>
-      <div class="logo">MARIO</div>
+      <div class="logo">MARIA</div>
       <p class="subtitle">A tiny 2D platform adventure</p>
       <button class="mainBtn" id="startBtn">▶ PLAY AS GUEST</button>
       <div id="accountBox" aria-live="polite">
@@ -89,7 +92,7 @@
     </div>
   </div>
 </div>
-<div id="rotateHint"><div class="rotateCard"><span class="rotateIcon">📱</span><div style="font-size:24px;margin-bottom:8px">Rotate your device</div><div style="font-size:15px;line-height:1.5;opacity:.85">Mario is best played in landscape mode. Turn your phone sideways to see the full level and controls.</div></div></div>
+<div id="rotateHint"><div class="rotateCard"><span class="rotateIcon">📱</span><div style="font-size:24px;margin-bottom:8px">Rotate your device</div><div style="font-size:15px;line-height:1.5;opacity:.85">Maria is best played in landscape mode. Turn your phone sideways to see the full level and controls.</div></div></div>
 <script>
 (() => {
 'use strict';
@@ -269,9 +272,37 @@ function keyUp(e){
   if(k){if(gameState==='play')e.preventDefault();input[k]=false;}
 }
 window.addEventListener('keydown',keyDown,{passive:false});window.addEventListener('keyup',keyUp,{passive:false});window.addEventListener('blur',()=>{input.left=input.right=input.jump=input.attack=false;document.querySelectorAll('.touchBtn').forEach(b=>b.classList.remove('down'));if(gameState==='play')setPause(true);});
-// Touch controls work on both phones and tablets without stealing page scroll (the page itself does not scroll).
-document.querySelectorAll('.touchBtn').forEach(btn=>{const k=btn.dataset.key;const down=e=>{e.preventDefault();if(btn.setPointerCapture)try{btn.setPointerCapture(e.pointerId)}catch(_){}if(!input[k]&&(k==='jump'||k==='attack'))just[k]=true;input[k]=true;btn.classList.add('down');};const up=e=>{if(e)e.preventDefault();input[k]=false;btn.classList.remove('down');};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,up));});
-window.addEventListener('pointerup',()=>{document.querySelectorAll('.touchBtn').forEach(btn=>{input[btn.dataset.key]=false;btn.classList.remove('down');});});
+// Multi-touch controls: each button tracks its own pointer so lifting one finger
+// never releases another finger's still-held direction/jump/attack button.
+const activeControlPointers=new Map();
+function releaseControlPointer(pointerId,btn){
+  const key=activeControlPointers.get(pointerId);
+  if(!key)return;
+  activeControlPointers.delete(pointerId);
+  input[key]=false;
+  if(btn)btn.classList.remove('down');
+}
+document.querySelectorAll('.touchBtn').forEach(btn=>{
+  const k=btn.dataset.key;
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+  btn.addEventListener('dragstart',e=>e.preventDefault());
+  btn.addEventListener('pointerdown',e=>{
+    if(e.cancelable)e.preventDefault();
+    if(activeControlPointers.has(e.pointerId))return;
+    activeControlPointers.set(e.pointerId,k);
+    try{btn.setPointerCapture(e.pointerId)}catch(_){}
+    if(!input[k]&&(k==='jump'||k==='attack'))just[k]=true;
+    input[k]=true;
+    btn.classList.add('down');
+  },{passive:false});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,e=>{
+    if(e.cancelable)e.preventDefault();
+    releaseControlPointer(e.pointerId,btn);
+  },{passive:false}));
+});
+// Disable browser double-click/gesture zoom on mobile without interfering with taps.
+document.addEventListener('dblclick',e=>{if(!isTextEntryTarget(e.target))e.preventDefault();},{passive:false});
+['gesturestart','gesturechange','gestureend'].forEach(type=>document.addEventListener(type,e=>e.preventDefault(),{passive:false}));
 $('startBtn').onclick=startGame;$('againBtn').onclick=startGame;$('menuBtn').onclick=()=>{gameState='menu';input.left=input.right=input.jump=input.attack=false;just.jump=just.attack=false;ui.overlay.style.display='grid';ui.menu.style.display='block';ui.end.style.display='none';$('pauseBtn').textContent='Ⅱ';ui.pause.style.display='none';$('upgradePanel').style.display='none';};$('pauseBtn').onclick=()=>{if(gameState==='play')setPause(true);else if(gameState==='pause')setPause(false);};$('resumeBtn').onclick=()=>setPause(false);$('pauseMenuBtn').onclick=()=>{$('menuBtn').click();};
 let shopReturnState='play';function openShop(){if(gameState!=='play'&&gameState!=='pause')return;shopReturnState=gameState;input.left=input.right=input.jump=input.attack=false;just.jump=just.attack=false;document.querySelectorAll('.touchBtn').forEach(b=>b.classList.remove('down'));gameState='shop';ui.pause.style.display='none';$('upgradePanel').style.display='block';$('upgradePanel').scrollTop=0;$('pauseBtn').textContent='Ⅱ';refreshShop();}
 function closeShop(){if(gameState!=='shop')return;$('upgradePanel').style.display='none';gameState=shopReturnState==='pause'?'pause':'play';ui.pause.style.display=gameState==='pause'?'grid':'none';$('pauseBtn').textContent=gameState==='pause'?'▶':'Ⅱ';last=performance.now();}
@@ -365,7 +396,7 @@ function update(dt){if(gameState!=='play')return;elapsed+=dt;levelTime+=dt;remai
   // Power-ups.
   for(const p of powerups){if(!p.alive)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.kind==='mushroom'){p.vy+=700*dt;if(p.y+p.h>groundY){p.y=groundY-p.h;p.vy=0;}for(const s of platforms){if(p.fromLucky&&s.id===p.sourceBlockId)continue;
       if(overlap(p,s)&&p.vy>=0&&p.y+p.h-p.vy*dt<=s.y+5){p.y=s.y-p.h;p.vy=0;}}}
-    if(overlap(player,p)){p.alive=false;audio('power');score+=1000;if(p.kind==='mushroom'){player.big=true;showToast('BIG MARIO! One extra hit');}else if(p.kind==='fire'){player.fire=true;showToast('FIRE MARIO! Press X to shoot');}else{starTimer=8;showToast('STAR POWER! You are invincible');}addText(p.x,p.y-10,'POWER UP!','#fff36a');updateHud();}}
+    if(overlap(player,p)){p.alive=false;audio('power');score+=1000;if(p.kind==='mushroom'){player.big=true;showToast('BIG MARIA! One extra hit');}else if(p.kind==='fire'){player.fire=true;showToast('FIRE MARIA! Press X to shoot');}else{starTimer=8;showToast('STAR POWER! You are invincible');}addText(p.x,p.y-10,'POWER UP!','#fff36a');updateHud();}}
   // Projectiles.
   for(const q of projectiles){q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt;for(const e of enemies){if(e.alive&&overlap(q,e)){e.alive=false;q.life=0;score+=250;burst(e.x+e.w/2,e.y+e.h/2,'#fff18c',8);audio('stomp');updateHud();}}}
   projectiles=projectiles.filter(q=>q.life>0&&q.x>camX-80&&q.x<camX+W+80);
